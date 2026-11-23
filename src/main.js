@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { createExplorerView } from './explorer-view.js';
 import { World } from './world.js';
 import { Player } from './player.js';
 import { UI } from './ui.js';
@@ -117,10 +116,6 @@ const player  = new Player(camera, world);
 const ui      = new UI(player, world);
 const hand    = new FirstPersonHand(renderer);
 const minimap = new Minimap(document.getElementById('minimap'), world);
-const explorerView = createExplorerView(scene, world, player, () => {
-  if (gameState === 'menu') startGame();
-  else if (gameState === 'paused') document.getElementById('resume-btn').click();
-});
 
 let mobileControls = null;
 if (IS_MOBILE) {
@@ -827,7 +822,6 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
-  explorerView.update(now);
 
   const isMoving = player.active &&
     (player.keys['KeyW'] || player.keys['KeyS'] ||
